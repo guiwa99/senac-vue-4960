@@ -9,8 +9,16 @@
   <button v-else-if="tipoDeUsuario === 'marketing'">Painel marketing</button>
   <button v-else>Painel usuario</button>
 
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <div v-show="deveMostrarTarefas">
+    <div v-for="(tarefa, indice) in tarefas" v-bind:key="indice">
+      <span>{{ indice }} - {{ tarefa }}</span>
+    </div>
+  </div>
+
+  <button v-on:click="exibirAlert">Exibir alert</button>
+  <button v-on:click="exibirAlertComNome('Douglas')">Exibir alert com nome</button>
+
+  <button v-on:click="toggleTarefas">Exibir tarefas</button>
 
   <AppFooter></AppFooter>
 </template>
@@ -18,14 +26,25 @@
 <script>
 import AppHeader from './components/AppHeader.vue';
 import AppFooter from './components/AppFooter.vue';
-import HelloWorld from './components/HelloWorld.vue';
 
 export default {
   name: 'App',
   components: {
-    HelloWorld,
     AppHeader,
     AppFooter
+  },
+  methods: {
+    exibirAlert() {
+      alert('Olá mundo')
+    },
+
+    exibirAlertComNome(nome) {
+      alert(`Olá ${nome}`)
+    },
+
+    toggleTarefas() {
+      this.deveMostrarTarefas = !this.deveMostrarTarefas
+    }
   },
   data() {
     return {
@@ -34,7 +53,15 @@ export default {
       primeiroNome: 'Guilherme',
       ultimoNome: 'Walter',
 
-      tipoDeUsuario: ''
+      tipoDeUsuario: 'admin',
+
+      deveMostrarTarefas: false,
+      tarefas: [
+        'Estudar mais vue',
+        'Revisar django',
+        'Descansar e jogar',
+        'Pedalar no interior'
+      ]
     }
   }
 }
