@@ -1,5 +1,5 @@
 <template>
-  <AppHeader v-if="mostrarHeader"></AppHeader>
+  <AppHeader nome="Douglas" v-if="mostrarHeader"></AppHeader>
 
   <p v-show="mostrarNome">
     {{ primeiroNome }} {{ ultimoNome }}
@@ -16,9 +16,13 @@
   </div>
 
   <button v-on:click="exibirAlert">Exibir alert</button>
-  <button v-on:click="exibirAlertComNome('Douglas')">Exibir alert com nome</button>
-
+  <button v-on:click="exibirAlertComNome('Guilherme')">Exibir alert com nome</button>
   <button v-on:click="toggleTarefas">Exibir tarefas</button>
+  <button v-on:click="somarContador">Contador</button>
+
+  <p>
+    {{ numero }}
+  </p>
 
   <AppFooter></AppFooter>
 </template>
@@ -44,10 +48,16 @@ export default {
 
     toggleTarefas() {
       this.deveMostrarTarefas = !this.deveMostrarTarefas
+    },
+
+    somarContador() {
+      this.numero++
     }
   },
   data() {
     return {
+      numero: 0,
+
       mostrarHeader: true,
       mostrarNome: true,
       primeiroNome: 'Guilherme',

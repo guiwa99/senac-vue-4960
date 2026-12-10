@@ -1,12 +1,16 @@
 <template>
     <header class="header">
         <h1>Nosso header</h1>
+        <h2>Olá {{ nome }}</h2>
     </header>
 </template>
 
 <script>
 export default {
-  name: 'AppHeader'
+  name: 'AppHeader',
+  props: {
+    nome: String
+  }
 }
 </script>
 
