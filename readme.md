@@ -1,11 +1,11 @@
 ### Criar projeto
 ```sh
-npx --yes --package @vue/cli create <nome-projeto>
+npx --yes --package @vue/cli vue create <nome-projeto>
 ```
 
 Exemplo
 ```sh
-npx --yes --package @vue/cli create primeiro-app
+npx --yes --package @vue/cli vue create primeiro-app
 ```
 
 ### Instalar dependências
