@@ -1,5 +1,6 @@
 <template>
-  <AppHeader nome="Douglas" v-if="mostrarHeader"></AppHeader>
+  <AppHeader :nome="primeiroNome" v-if="mostrarHeader"></AppHeader>
+
 
   <p v-show="mostrarNome">
     {{ primeiroNome }} {{ ultimoNome }}
@@ -10,9 +11,8 @@
   <button v-else>Painel usuario</button>
 
   <div v-show="deveMostrarTarefas">
-    <div v-for="(tarefa, indice) in tarefas" v-bind:key="indice">
-      <span>{{ indice }} - {{ tarefa }}</span>
-    </div>
+    <ItemTarefa :indice="indice" :tarefa="tarefa" v-for="(tarefa, indice) in tarefas" v-bind:key="tarefa.id">
+    </ItemTarefa>
   </div>
 
   <button v-on:click="exibirAlert">Exibir alert</button>
@@ -30,12 +30,14 @@
 <script>
 import AppHeader from './components/AppHeader.vue';
 import AppFooter from './components/AppFooter.vue';
+import ItemTarefa from './components/ItemTarefa.vue';
 
 export default {
   name: 'App',
   components: {
     AppHeader,
-    AppFooter
+    AppFooter,
+    ItemTarefa
   },
   methods: {
     exibirAlert() {
@@ -67,10 +69,34 @@ export default {
 
       deveMostrarTarefas: false,
       tarefas: [
-        'Estudar mais vue',
-        'Revisar django',
-        'Descansar e jogar',
-        'Pedalar no interior'
+        {
+          id: 1,
+          titulo: 'Estudar django e vue',
+          descricao: 'Focar durante as férias',
+          imgUrl: '',
+          completado: false
+        },
+        {
+          id: 2,
+          titulo: 'Ir na academia',
+          descricao: 'Aumentar peso e repeticoes',
+          imgUrl: '',
+          completado: true
+        },
+        {
+          id: 3,
+          titulo: 'Ir pra praia',
+          descricao: 'Ver caminho e hospedagem',
+          imgUrl: '',
+          completado: false
+        },
+        {
+          id: 4,
+          titulo: 'Jogar GTA VI',
+          descricao: 'Comprar play 5 e gta',
+          imgUrl: '',
+          completado: true
+        }
       ]
     }
   }

@@ -18,6 +18,11 @@ export default {
 h1 {
     color: blue;
     font-size: 40px;
+    margin: 0;
+}
+
+h2 {
+    margin: 0;
 }
 
 .header {
