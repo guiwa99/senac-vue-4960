@@ -13,7 +13,7 @@
 ## Util
 Dentro de `arquivos-uteis` há:
 - `background-naruto.jpeg` imagem de fundo do site
-- `logo-home` logo do site
+- `logo-home.png` logo do site
 - `personagens.json` arquivo json com todos os personagens
 - `njnaruto.ttf` arquivo para importar a fonte do naruto
 
@@ -48,3 +48,8 @@ import personagens from './naruto.json'
 
 ## Layout sugerido
 Dentro da pasta `design` existe um arquivo com o layout sugerido.
+
+## Para desenvolver
+- Crie um projeto dentro do seu próprio repositório com os comandos no `readme.md` na raiz desse repositório.
+- Coloque as imagens e o arquivo de fonte dentro de `/assets`.
+- Coloque o arquivo json dentro da pasta raíz do projeto criado.
